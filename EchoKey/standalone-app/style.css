@@ -1,0 +1,187 @@
+:root{
+  --bg: #0f1115;
+  --panel: #171a21;
+  --accent: #4fd1c5;
+  --accent2: #f6ad55;
+  --danger: #f56565;
+  --text: #eef1f5;
+  --muted: #9aa4b2;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 20px;
+}
+
+.app{
+  width: 100%;
+  max-width: 480px;
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  border: 1px solid #262a33;
+}
+
+.screen{ display:none; }
+.screen.active{ display:block; }
+
+h1{
+  font-size: 1.4rem;
+  margin: 0 0 4px 0;
+  letter-spacing: 1px;
+}
+
+.sub{
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.icon-circle{
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--accent), #2c7a7b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin: 0 auto 18px auto;
+  font-size: 2rem;
+}
+
+.center{ text-align:center; }
+
+.tap-hint{
+  margin-top: 26px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #10131a;
+  border: 1px dashed #394050;
+  color: var(--accent2);
+  font-size: 0.95rem;
+}
+
+button{
+  font-family: inherit;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 18px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+}
+button:active{ transform: scale(0.97); }
+.btn-primary{ background: var(--accent); color: #06231f; font-weight:600; }
+.btn-secondary{ background: #262a33; color: var(--text); }
+button:focus-visible{ outline: 3px solid var(--accent2); outline-offset: 2px; }
+
+textarea{
+  width: 100%;
+  min-height: 120px;
+  background: #10131a;
+  color: var(--text);
+  border: 2px solid #2b303b;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 1.1rem;
+  resize: vertical;
+}
+textarea:focus{ border-color: var(--accent); outline:none; }
+
+.status-line{
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  display:flex;
+  justify-content: space-between;
+}
+.status-line span.on{ color: var(--accent); font-weight:600; }
+
+.feedback-box{
+  background:#10131a;
+  border-radius: 12px;
+  padding: 20px;
+  text-align:center;
+  margin-top: 16px;
+  border: 1px solid #262a33;
+}
+.feedback-word{
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 10px 0;
+}
+.feedback-word.error{ color: var(--danger); }
+.summary-line{ font-size: 0.95rem; color: var(--text); margin: 6px 0; }
+
+.alert-box{
+  text-align:center;
+  background: #2a1616;
+  border: 1px solid #5a2626;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 14px;
+}
+.alert-box h3{ color: var(--danger); margin: 6px 0; }
+.ears{
+  display:flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.slider-row{ margin: 18px 0; }
+.slider-row label{ display:block; margin-bottom: 8px; font-size: 0.9rem; color: var(--muted); }
+.options{ display:flex; gap: 8px; }
+.options button{ flex:1; margin:0; background:#262a33; color: var(--text); }
+.options button.selected{ background: var(--accent); color: #06231f; font-weight:600; }
+input[type="range"]{ width: 100%; }
+
+.nav-dots{
+  display:flex;
+  justify-content:center;
+  gap: 6px;
+  margin-top: 22px;
+}
+.nav-dots span{
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #333844;
+  cursor:pointer;
+}
+.nav-dots span.active{ background: var(--accent); }
+
+.history-list{
+  max-height: 120px;
+  overflow-y: auto;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.history-list div{ padding: 4px 0; border-bottom: 1px solid #262a33; }
+
+.checking{ color: var(--accent2); font-size: 0.85rem; margin-top: 6px; }
+
+.key-hint{
+  margin-top: 16px;
+  padding: 12px;
+  background: #10131a;
+  border: 1px solid #262a33;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: var(--accent2);
+  line-height: 1.6;
+}

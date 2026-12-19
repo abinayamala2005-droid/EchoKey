@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EchoKey - Blind-Friendly Typing Assistant</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<div class="app" id="appRoot">
+
+ 
+  <div class="screen active" id="screen-welcome">
+    <div class="center">
+      <div class="icon-circle">🎧</div>
+      <h1>EchoKey</h1>
+      <p class="sub">Blind-Friendly Typing Assistant</p>
+      <p style="color:var(--muted);">Voice is your guide.</p>
+      <div class="tap-hint">⌨️ Press <strong>Enter</strong> to begin the Typing Session.</div>
+    </div>
+  </div>
+
+  
+  <div class="screen" id="screen-typing">
+    <h1>Typing Session</h1>
+    <p class="sub">
+      Just start typing — the cursor is already active.<br>
+      Right ear = correct word &nbsp;|&nbsp; Left ear = error
+    </p>
+    <textarea id="typingArea" placeholder="Start typing here..." autofocus></textarea>
+    <div class="checking" id="checkingLabel"></div>
+    <div class="status-line">
+      <span>Voice Feedback: <span class="on">ON</span></span>
+      <span id="wordCount">Words: 0</span>
+    </div>
+    <p class="key-hint">Alt+F = Feedback &nbsp;|&nbsp; Alt+S = Settings &nbsp;|&nbsp; Alt+A = Stereo Alert Test</p>
+  </div>
+
+  
+  <div class="screen" id="screen-feedback">
+    <h1>Audio Feedback</h1>
+    <p class="sub">Summary is read aloud automatically when you open this page.</p>
+
+    <div class="feedback-box">
+      <div>🔈</div>
+      <p style="color:var(--muted); margin-bottom:0;">Last Word</p>
+      <div class="feedback-word" id="lastWord">—</div>
+      <p class="summary-line" id="summaryLine">No words typed yet.</p>
+    </div>
+
+    <p class="key-hint">Press R = Read summary again &nbsp;|&nbsp; Backspace = Back to typing</p>
+
+    
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
+      <p class="sub" style="margin:0;">Typing History</p>
+      <button class="btn-secondary" id="btnClearHistory"
+        style="width:auto;padding:6px 12px;font-size:0.8rem;margin:0;">
+        🗑 Clear
+      </button>
+    </div>
+    <div class="history-list" id="historyList" style="max-height:200px;"></div>
+
+    
+    <div id="settingsModule"></div>
+
+    <button class="btn-secondary" id="btnBackTyping1" style="margin-top:14px;">
+      ⌨ Back to Typing
+    </button>
+  </div>
+
+  
+  <div class="screen" id="screen-alert">
+    <h1>Stereo Audio Alert</h1>
+    <p class="sub">
+      This page lets you <strong>test and verify</strong> that left and right ears
+      fire separately.<br>
+      During normal typing, alerts trigger <em>automatically</em> — you do not
+      need to visit this page. Wear headphones for best results.
+    </p>
+    <div class="alert-box">
+      <div style="font-size:2rem;">⚠️</div>
+      <h3>Spelling Error Alert</h3>
+      <p>Word: <strong id="alertWord">—</strong></p>
+      <div class="ears">
+        <span id="leftEar">👂 Left: OFF</span>
+        <span id="rightEar">Right: OFF 👂</span>
+      </div>
+    </div>
+    <p class="key-hint">Press T = Test stereo alert &nbsp;|&nbsp; Backspace = Back to typing</p>
+    <button class="btn-primary" id="btnTestAlert">🔁 Test Stereo Alert</button>
+    <button class="btn-secondary" id="btnBackTyping2">⌨ Back to Typing</button>
+  </div>
+
+  
+  <div class="screen" id="screen-settings">
+    <h1>Settings</h1>
+    <p class="sub">Use arrow keys — no clicking needed.</p>
+    <div class="slider-row">
+      <label>Voice Speed: <span id="speedLabel">Medium</span></label>
+      <div class="options" id="speedOptions">
+        <button data-speed="0.7">Slow</button>
+        <button data-speed="1">Medium</button>
+        <button data-speed="1.4">Fast</button>
+      </div>
+    </div>
+    <div class="slider-row">
+      <label>Voice Volume: <span id="volLabel">100%</span></label>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+    </div>
+    <p class="key-hint">
+      ↑ / ↓ = Volume &nbsp;|&nbsp; ← / → = Speed<br>
+      Enter = Save &nbsp;|&nbsp; Backspace = Back without saving
+    </p>
+    <button class="btn-primary" id="btnSaveSettings">💾 Save Settings</button>
+    <button class="btn-secondary" id="btnBackTyping3">⌨ Back to Typing</button>
+  </div>
+
+  <div class="nav-dots">
+    <span data-screen="screen-welcome"></span>
+    <span data-screen="screen-typing"></span>
+    <span data-screen="screen-feedback"></span>
+    <span data-screen="screen-alert"></span>
+    <span data-screen="screen-settings"></span>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
